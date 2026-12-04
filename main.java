@@ -1,61 +1,13 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-class Robot {
-    String nombre;
-    Integer energia;
-    Integer ataque;
-    Integer reparaciones;
-
-    Robot(String nombre, Integer energia, Integer ataque) {
-        this.nombre = nombre;
-        this.energia = energia;
-        this.ataque = ataque;
-        this.reparaciones = 2;
-    }
-
-    void atacar(Robot otro) {
-        otro.energia = otro.energia - this.ataque;
-        System.out.println(
-            this.nombre + " atacó a " + otro.nombre +
-            ", le hizo " + this.ataque + " de daño y lo dejó con " +
-            otro.energia + " de energía"
-        );
-    }
-
-    void reparar() {
-        if (this.reparaciones > 0) {
-            this.energia = this.energia + 20;
-            this.reparaciones = this.reparaciones - 1;
-            System.out.println(
-                this.nombre + " se reparó: +20 de energía. Ahora tiene " +
-                this.energia + " (le quedan " + this.reparaciones + " reparaciones)"
-            );
-        } else {
-            System.out.println(this.nombre + " ya no tiene reparaciones disponibles");
-        }
-    }
-
-    void mostrarEstado() {
-        System.out.println(
-            this.nombre + "  Energía: " + this.energia +
-            "  Ataque: " + this.ataque +
-            "  Reparaciones: " + this.reparaciones
-        );
-    }
-
-    boolean estaActivo() {
-        return this.energia > 0;
-    }
-}
-
-public class ArenaRobot {
+public class main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         ArrayList<Robot> arena = new ArrayList<>();
         ArrayList<Robot> chatarra = new ArrayList<>();
 
-        System.out.print("¿Cuántos robots van a participar? ");
+        System.out.print("¿Cuántos robots van a participar?: ");
         int cantidadRobots = sc.nextInt();
         sc.nextLine();
 
@@ -91,7 +43,6 @@ public class ArenaRobot {
             if (indiceAtacante < 0 || indiceAtacante >= arena.size()) {
                 System.out.println("Número de robot inválido. Intenta de nuevo en el siguiente turno.");
                 turno++;
-                continue;
             }
 
             Robot robotActual = arena.get(indiceAtacante);
@@ -124,7 +75,6 @@ public class ArenaRobot {
             } else {
                 System.out.println("Opción no válida.");
             }
-
             turno++;
         }
 
@@ -137,7 +87,7 @@ public class ArenaRobot {
 
         System.out.println("Total de turnos jugados: " + (turno - 1));
 
-        System.out.println("\nRobots eliminados (chatarra) en orden de caída:");
+        System.out.println("Robots eliminados (chatarra) en orden de caída:");
         if (chatarra.isEmpty()) {
             System.out.println("Ninguno.");
         } else {
